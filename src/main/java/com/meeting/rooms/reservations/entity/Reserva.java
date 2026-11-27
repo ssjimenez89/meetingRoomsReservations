@@ -41,9 +41,9 @@ public class Reserva {
     @JsonIgnoreProperties ("reservas")
     private Sala sala;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = jakarta.persistence.CascadeType.ALL, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "responsable_id", nullable = false)
-    @JsonIgnoreProperties("reserva")
+    @JsonIgnoreProperties("reservas")
     private Responsable responsable;
 
     @Column(nullable = false)
