@@ -22,7 +22,7 @@ public final class ReservaMapper {
         return ReservaDTO.builder()
                 .id(reserva.getId())
                 .salaId(reserva.getSala() != null ? reserva.getSala().getId() : null)
-                .responsableId(reserva.getResponsable().getId())
+                .responsableId(reserva.getResponsable() !=null ? reserva.getResponsable().getId() : null)
                 .inicio(reserva.getInicio())
                 .fin(reserva.getFin())
                 .nombreActividad(reserva.getNombreActividad())
@@ -44,7 +44,7 @@ public final class ReservaMapper {
         reserva.setNombreActividad(dto.getNombreActividad());
         reserva.setEstado(dto.getEstado());
         return reserva;
-    }
+    } 
 
     public static List<ReservaDTO> toDtos(List<Reserva> reservas) {
         if (reservas == null) {

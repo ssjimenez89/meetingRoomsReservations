@@ -2,9 +2,13 @@ package com.meeting.rooms.reservations.mapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import com.meeting.rooms.reservations.dto.ReservaDTO;
 import com.meeting.rooms.reservations.dto.ResponsableDTO;
+import com.meeting.rooms.reservations.entity.Reserva;
 import com.meeting.rooms.reservations.entity.Responsable;
+import com.meeting.rooms.reservations.entity.Sala;
 
 
 
@@ -18,6 +22,11 @@ public final class ResponsableMapper {
             return null;
         }
 
+        List<ReservaDTO> reservasDto = new ArrayList<>();
+        if (responsable.getReservas() != null) {
+            responsable.getReservas().forEach(reserva -> reservasDto.add(ReservaMapper.toDto(reserva)));
+        }
+
         return ResponsableDTO.builder()
                 .id(responsable.getId())
                 .nombre(responsable.getNombre())
@@ -25,10 +34,11 @@ public final class ResponsableMapper {
                 .edad(responsable.getEdad())
                 .sexo(responsable.getSexo())
                 .cargo(responsable.getCargo())
+                .reservas(reservasDto)
                 .build();
     }
 
-    public static Responsable toEntity(ResponsableDTO dto) {
+    public static Responsable toEntity(ResponsableDTO dto, Map<Long, Sala> salas) {
         if (dto == null) {
             return null;
         }
@@ -40,6 +50,15 @@ public final class ResponsableMapper {
         responsable.setEdad(dto.getEdad());
         responsable.setSexo(dto.getSexo());
         responsable.setCargo(dto.getCargo());
+
+        List<Reserva> reservas = new ArrayList<>();
+        if (dto.getReservas() != null) {
+            dto.getReservas().forEach(reservaDto -> {
+                Reserva reserva = ReservaMapper.toEntity(reservaDto, salas.get(reservaDto.getSalaId()), responsable);
+                reservas.add(reserva);
+            });
+        }
+        responsable.setReservas(reservas);
         return responsable;
     }
 

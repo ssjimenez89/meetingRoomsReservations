@@ -43,7 +43,7 @@ public final class SalaMapper {
         sala.setId(dto.getId());
         sala.setNombre(dto.getNombre());
         sala.setCapacidad(dto.getCapacidad());
-        sala.setDisponibilidad(dto.getDisponibilidad());    
+        sala.setDisponibilidad(dto.getDisponibilidad());  
         
          List<Reserva> reservas = new ArrayList<>();
         if (dto.getReservas() != null) {
