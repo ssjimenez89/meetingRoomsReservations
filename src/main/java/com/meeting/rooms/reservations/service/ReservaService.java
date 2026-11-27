@@ -54,11 +54,7 @@ public class ReservaService {
         Sala sala = salaRepository.findById(reservaDTO.getSalaId()).get();
         boolean estaOcupadaLaSala = Utils.estaOcupadaLaSala(sala, reservaDTO.getInicio(), reservaDTO.getFin());
         if (!estaOcupadaLaSala) {            
-            Responsable responsable = responsableRepository.findById(reservaDTO.getResponsableId()).get();
-            Reserva reservaByResponsable = reservaRepository.findByResponsable(responsable);
-            if(Objects.nonNull(reservaByResponsable)) { 
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El responsable ya tiene un Reserva");
-            }
+            Responsable responsable = responsableRepository.findById(reservaDTO.getResponsableId()).get();            
             Reserva reserva = ReservaMapper.toEntity(reservaDTO, sala, responsable);
             reserva.setEstado(Estado.ACTIVA);
             Reserva reservaInserted = reservaRepository.save(reserva);
