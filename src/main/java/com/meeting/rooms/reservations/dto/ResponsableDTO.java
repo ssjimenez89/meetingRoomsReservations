@@ -1,5 +1,8 @@
 package com.meeting.rooms.reservations.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,4 +24,5 @@ public class ResponsableDTO {
     private Integer edad;
     private String sexo;
     private String cargo;
+    private List<ReservaDTO> reservas = new ArrayList<>();
 }
